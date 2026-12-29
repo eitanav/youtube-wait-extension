@@ -1,0 +1,94 @@
+@font-face { font-family: "Miriam Libre"; font-weight: 400; src: url(../fonts/miriam-libre-hebrew-400-normal.woff2); unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F; }
+@font-face { font-family: "Miriam Libre"; font-weight: 500; src: url(../fonts/miriam-libre-hebrew-500-normal.woff2); unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F; }
+@font-face { font-family: "Miriam Libre"; font-weight: 700; src: url(../fonts/miriam-libre-hebrew-700-normal.woff2); unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F; }
+@font-face { font-family: "Miriam Libre"; font-weight: 400; src: url(../fonts/miriam-libre-latin-400-normal.woff2); unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: "Miriam Libre"; font-weight: 500; src: url(../fonts/miriam-libre-latin-500-normal.woff2); unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: "Miriam Libre"; font-weight: 700; src: url(../fonts/miriam-libre-latin-700-normal.woff2); unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122; }
+
+/* Settings and popup. The pause screen has its own colors, by hour. */
+:root {
+  color-scheme: light dark;
+  --page: #f1f5f5;
+  --panel: #ffffff;
+  --ink: #12303b;
+  --ink-2: #4b656e;
+  --line: #cfdcde;
+  --lake: #1d5f73;
+  --lake-soft: #d5e6ea;
+  --lamp: #ffc98a;
+  --on-lake: #ffffff;
+  --warn: #a3401f;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #12262e;
+    --panel: #19323b;
+    --ink: #e9f1f1;
+    --ink-2: #a3bbbf;
+    --line: #2f4a53;
+    --lake: #6cb3c6;
+    --lake-soft: #24454f;
+    --on-lake: #0d2229;
+    --warn: #ffb08e;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+/* The font's kerning swallows the space before a "Y", as in "on YouTube". */
+html { font: 500 16px/1.5 "Miriam Libre", "Segoe UI", Arial, sans-serif; font-kerning: none; }
+/* Chrome gives extension pages its own body font and a 75% size; take ours back. */
+body { margin: 0; font-family: inherit; font-size: inherit; line-height: inherit; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-weight: 700; line-height: 1.2; text-wrap: balance; }
+:focus-visible { outline: 3px solid var(--focus, var(--lake)); outline-offset: 2px; }
+.num { font-variant-numeric: tabular-nums; }
+
+.meter { height: 6px; border-radius: 3px; background: var(--lake-soft); overflow: hidden; }
+.meter > i { display: block; height: 100%; border-radius: 3px; background: var(--lake); }
+.meter.over > i { background: var(--warn); }
+
+/* A checkbox drawn as a switch: keyboard and screen readers work as usual. */
+.switch { appearance: none; flex: none; margin: 0; width: 42px; height: 24px; border-radius: 12px; cursor: pointer;
+  background: var(--ink-2); position: relative; transition: background .15s; }
+.switch::after { content: ""; position: absolute; top: 3px; inset-inline-start: 3px; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--panel); transition: inset-inline-start .15s; }
+.switch:checked { background: var(--lake); }
+.switch:checked::after { inset-inline-start: 21px; }
+@media (prefers-reduced-motion: reduce) { *, *::after { transition: none !important; } }
+@media (forced-colors: active) { .switch { border: 1px solid; } .switch::after { background: ButtonText; } .meter > i { background: Highlight; } }
+
+.modes { display: grid; grid-template-columns: repeat(3, 1fr); border: 1.5px solid var(--line); border-radius: 8px; overflow: hidden; }
+.modes label { position: relative; text-align: center; padding: 8px 4px; cursor: pointer; }
+.modes label + label { border-inline-start: 1.5px solid var(--line); }
+.modes input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.modes label:has(:checked) { background: var(--lake); color: var(--on-lake); font-weight: 700; }
+.modes label:has(:focus-visible) { outline: 3px solid var(--lake); outline-offset: -5px; outline-color: var(--ink); }
+
+/* Buttons and windows shared by the popup and the settings page. */
+.button { display: inline-block; border: 1.5px solid var(--lake); color: var(--lake); background: none; border-radius: 8px; padding: 9px 18px; font-weight: 700; text-decoration: none; }
+.button:hover { background: var(--lake-soft); }
+.button:disabled { opacity: .45; cursor: default; }
+.button.main { background: var(--lake); color: var(--on-lake); }
+.button.main:hover:enabled { filter: brightness(1.1); }
+.button.quiet { border-color: transparent; text-decoration: underline; text-underline-offset: 4px; padding-inline: 10px; }
+.button.danger { border-color: var(--warn); color: var(--warn); }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.error { color: var(--warn); font-weight: 700; }
+.error:empty { display: none; }
+input[type=number], input[type=text], input[type=password], input[type=time], input[type=search], select, textarea {
+  background: var(--panel); border: 1.5px solid var(--line); border-radius: 8px; padding: 7px 10px; color: inherit; font: inherit; }
+dialog.unlock, dialog.sheet { border: 0; border-radius: 14px; padding: 24px 26px; background: var(--panel); color: var(--ink); width: min(92vw, 520px); max-height: 92vh; }
+dialog.unlock::backdrop, dialog.sheet::backdrop { background: #0c1b21a6; }
+.unlock form { display: grid; gap: 12px; }
+.unlock h2 { font-size: 1.4rem; }
+.unlock p { color: var(--ink-2); font-size: .94rem; margin: 0; }
+.unlock .error { color: var(--warn); }
+.unlock label { display: grid; gap: 4px; }
+.unlock .buttons { margin-top: 4px; }
+.unlock blockquote { margin: 0; padding-inline-start: 12px; border-inline-start: 4px solid var(--lamp); user-select: none; }
+.unlock textarea { width: 100%; resize: vertical; }
+.unlock .exercises { display: grid; gap: 8px; }
+.unlock .exercises label { grid-template-columns: 1fr 110px; align-items: center; }

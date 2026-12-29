@@ -1,0 +1,61 @@
+/* "Cleaner YouTube". Each block works only while its switch is on. */
+
+html[data-wait-no-shorts] :is(
+  ytd-reel-shelf-renderer,
+  ytd-rich-shelf-renderer[is-shorts],
+  ytd-rich-section-renderer:has(a[href^="/shorts/"]),
+  grid-shelf-view-model:has(a[href^="/shorts/"]),
+  ytd-rich-item-renderer:has(a[href^="/shorts/"]),
+  ytd-video-renderer:has(a[href^="/shorts/"]),
+  ytd-guide-entry-renderer:has(a[title="Shorts"]),
+  ytd-mini-guide-entry-renderer:has(a[title="Shorts"]),
+  ytm-reel-shelf-renderer,
+  ytm-pivot-bar-item-renderer:has(.pivot-shorts)
+) { display: none !important; }
+
+html[data-wait-no-feed] ytd-browse[page-subtype="home"] ytd-rich-grid-renderer { display: none !important; }
+html[data-wait-no-feed] ytd-browse[page-subtype="home"]::before {
+  content: var(--wait-feed-note);
+  display: block;
+  padding: 22vh 24px 0;
+  text-align: center;
+  font: 500 20px/1.5 "Segoe UI", Arial, "Noto Sans Hebrew", sans-serif;
+  color: var(--yt-spec-text-secondary, #808080);
+}
+
+html[data-wait-no-related] :is(#related, ytd-watch-next-secondary-results-renderer) { display: none !important; }
+html[data-wait-no-endscreen] :is(.ytp-endscreen-content, .html5-endscreen, .ytp-ce-element, .ytp-fullscreen-grid, .ytp-suggested-action) { display: none !important; }
+html[data-wait-no-comments] :is(ytd-comments, #comments) { display: none !important; }
+html[data-wait-no-chat] :is(ytd-live-chat-frame, #chat-container, #chat) { display: none !important; }
+html[data-wait-no-bell] ytd-notification-topbar-button-renderer { display: none !important; }
+html[data-wait-no-explore] ytd-guide-entry-renderer:has(a:is([href^="/feed/trending"], [href^="/feed/explore"], [href="/gaming"], [href^="/feed/storefront"], [href="/podcasts"], [href^="/channel/UC"])) { display: none !important; }
+html[data-wait-no-subs] :is(ytd-guide-entry-renderer:has(a[href^="/@"]), ytd-guide-collapsible-entry-renderer:has(a[href^="/@"], a[href="/feed/channels"])) { display: none !important; }
+html[data-wait-no-previews] :is(ytd-video-preview, #video-preview, ytd-moving-thumbnail-renderer, #mouseover-overlay) { display: none !important; }
+html[data-wait-no-mixes] :is(
+  ytd-radio-renderer,
+  ytd-compact-radio-renderer,
+  ytd-rich-item-renderer:has(a[href*="start_radio=1"]),
+  yt-lockup-view-model:has(a[href*="start_radio=1"])
+) { display: none !important; }
+
+/* Views, likes and subscriber counts. */
+html[data-wait-no-counts] :is(
+  ytd-video-meta-block #metadata-line,
+  yt-lockup-view-model .ytContentMetadataViewModelMetadataRow:nth-child(n + 2),
+  ytd-watch-info-text #info > span:first-child,
+  #owner-sub-count,
+  segmented-like-dislike-button-view-model .ytSpecButtonShapeNextButtonTextContent,
+  like-button-view-model .ytSpecButtonShapeNextButtonTextContent
+) { display: none !important; }
+
+/* Titles that don't shout. */
+html[data-wait-no-titles] :is(#video-title, .ytLockupMetadataViewModelTitle, ytd-watch-metadata h1) { text-transform: lowercase !important; }
+html[data-wait-no-titles] :is(#video-title, .ytLockupMetadataViewModelTitle, ytd-watch-metadata h1)::first-letter { text-transform: uppercase !important; }
+
+html[data-wait-thumbs="gray"] :is(ytd-thumbnail, yt-thumbnail-view-model, ytd-playlist-thumbnail, ytm-shorts-lockup-view-model-v2, ytm-shorts-lockup-view-model) img { filter: grayscale(1) !important; }
+html[data-wait-thumbs="blur"] :is(ytd-thumbnail, yt-thumbnail-view-model, ytd-playlist-thumbnail, ytm-shorts-lockup-view-model-v2, ytm-shorts-lockup-view-model) img { filter: blur(18px) !important; }
+html[data-wait-thumbs="hide"] :is(ytd-thumbnail, yt-thumbnail-view-model, ytd-playlist-thumbnail, ytm-shorts-lockup-view-model-v2, ytm-shorts-lockup-view-model) img { opacity: 0 !important; }
+
+/* Color drains as the visit runs out. "--wait-color" goes from 1 to 0. */
+html[data-wait-fade], html[data-wait-fade] video { filter: saturate(var(--wait-color, 1)); }
+html[data-wait-no-gray], html[data-wait-no-gray] video { filter: grayscale(1); }

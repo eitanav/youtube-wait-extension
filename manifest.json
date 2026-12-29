@@ -1,17 +1,53 @@
 {
   "manifest_version": 3,
-  "name": "YouTube Wait - Mindful Browsing",
-  "version": "1.2",
+  "name": "__MSG_name__",
+  "short_name": "__MSG_shortName__",
+  "description": "__MSG_description__",
+  "version": "3.0.0",
+  "default_locale": "en",
+  "minimum_chrome_version": "111",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApNuwTUDmdDW6ll9sz/LhnAGUww+sw3nVoceQuIGlwlxPU/r3xX5z//B0ZmKmxmIpjH+Jiz47AVYEEXhtlmJbdDNy9VpTV5oDM0vL9WMt4s03r72TITAR7DPBTE853m0NFPhVBBLn/LREB6bzCS51FdyPVTWxREnWbs7X7RTSp32MqbHqV0mv40HePeeybOb95CYzdx1gLh7mUS2aM+pvhDm3c6RvmESzHgKdzbPHVWIp8J8lnRJwNEUgekXAXMQfMoas32pGhT/Aa6ADJMXosPq0EIZgtEg5VF4DuNYBpXgWyB/XDdJYb5FjZr/SFJxYz/3LGJ1tlBO70SGThIk9wQIDAQAB",
-  "description": "Pause, choose, and reclaim control before YouTube hijacks your day. Adds intentional friction between you and the algorithm.",
-  "permissions": ["webNavigation", "tabs", "storage", "alarms"],
-  "host_permissions": ["*://*.youtube.com/*"],
+  "permissions": [
+    "storage",
+    "alarms",
+    "contextMenus"
+  ],
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "worker.js"
   },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*"
+      ],
+      "js": [
+        "shared/config.js",
+        "shared/i18n.js",
+        "content/guard.js"
+      ],
+      "css": [
+        "content/focus.css"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "pages/gate.html"
+      ],
+      "matches": [
+        "*://*.youtube.com/*"
+      ]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+  },
+  "incognito": "split",
   "action": {
-    "default_popup": "popup.html",
-    "default_title": "הגדרות YouTube Wait",
+    "default_popup": "pages/popup.html",
+    "default_title": "__MSG_shortName__",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png",
@@ -19,16 +55,37 @@
       "128": "icons/icon128.png"
     }
   },
+  "options_ui": {
+    "page": "pages/options.html",
+    "open_in_tab": true
+  },
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
-  "web_accessible_resources": [
-    {
-      "resources": ["wait.html"],
-      "matches": ["<all_urls>"]
+  "optional_permissions": [
+    "notifications"
+  ],
+  "host_permissions": [
+    "*://*.youtube.com/*"
+  ],
+  "omnibox": {
+    "keyword": "wait"
+  },
+  "commands": {
+    "focus": {
+      "suggested_key": {
+        "default": "Alt+Shift+F"
+      },
+      "description": "__MSG_cmdFocus__"
+    },
+    "end-visit": {
+      "suggested_key": {
+        "default": "Alt+Shift+E"
+      },
+      "description": "__MSG_cmdEnd__"
     }
-  ]
+  }
 }

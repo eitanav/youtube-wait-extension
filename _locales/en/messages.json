@@ -1,0 +1,7 @@
+{
+  "name": { "message": "YouTube Wait - Mindful Browsing" },
+  "shortName": { "message": "YT Wait" },
+  "description": { "message": "Pause before YouTube pulls you in: say why you came, sit still for a moment, and get a visit that ends when you planned." },
+  "cmdFocus": { "message": "Start or stop the focus timer" },
+  "cmdEnd": { "message": "End the current visit" }
+}

@@ -1,0 +1,51 @@
+/* The colors of the lake, by hour or by choice. Used by the pause screen and by "My lake". */
+:root {
+  --sky-1: #a5ccd9; --sky-2: #c4dfe5; --sky-3: #eaf3ee;
+  --water-1: #4f8fa1; --water-2: #235767;
+  --disc: #fffbe6; --glint: #e8f6f4;
+  --ink: #0c2a35; --ink-2: #214957; --rule: #0c2a3533; --hover: #0c2a3514;
+  --main: #0c2a35; --on-main: #f3f9f8; --on-water: #f3f9f8;
+  --lake-soft: #0c2a3526; --lake: #0c2a35; --focus: #0c2a35; --warn: #8c2f12;
+  --duck: #fffaf0; --duckling: #ffd75e; --beak: #e8792b; --paper: #ffffff;
+  color-scheme: light;
+}
+:root[data-sky="dawn"] {
+  --sky-1: #93a6c8; --sky-2: #c3b9cc; --sky-3: #fbd3b4;
+  --water-1: #6c7ba3; --water-2: #333f66;
+  --disc: #ff9d66; --glint: #ffdcc2;
+  --ink: #171e3d; --ink-2: #2d3659; --rule: #171e3d33; --hover: #171e3d14;
+  --main: #171e3d; --on-main: #fdf4ee; --on-water: #fdf4ee;
+  --lake-soft: #171e3d26; --lake: #171e3d; --focus: #171e3d;
+}
+:root:is([data-sky="dusk"], [data-sky="night"], [data-sky="aurora"], [data-sky="neon"]) { color-scheme: dark; --warn: #ffb08e; }
+:root[data-sky="dusk"] {
+  --sky-1: #262c55; --sky-2: #47406f; --sky-3: #c77a66;
+  --water-1: #5a4570; --water-2: #1d2146;
+  --disc: #ffb27d; --glint: #ffc9a6;
+  --ink: #f8f0ee; --ink-2: #d5cbdb; --rule: #f8f0ee38; --hover: #f8f0ee1a;
+  --main: #ffc49a; --on-main: #221f42; --on-water: #f8f0ee;
+  --lake-soft: #f8f0ee33; --lake: #ffc49a; --focus: #ffc49a;
+  --duck: #ffe9d6; --duckling: #ffc25e;
+}
+:root[data-sky="night"], :root[data-sky="aurora"] {
+  --sky-1: #0e1b36; --sky-2: #172a4b; --sky-3: #2b4a6d;
+  --water-1: #1b3553; --water-2: #091326;
+  --disc: #e8edf2; --glint: #b9cce0;
+  --ink: #e9eff7; --ink-2: #b3c3d8; --rule: #e9eff730; --hover: #e9eff717;
+  --main: #dfe8f3; --on-main: #101d38; --on-water: #e9eff7;
+  --lake-soft: #e9eff72b; --lake: #dfe8f3; --focus: #dfe8f3;
+  --duck: #cfd9e6; --duckling: #d8bd72; --beak: #b9713f; --paper: #cfd9e6;
+}
+:root[data-sky="aurora"] { --sky-1: #081427; --sky-2: #0c2238; --sky-3: #17464e; --water-1: #123c45; --water-2: #06101f; --glint: #9fe8cf; }
+/* The look of version 1, kept on purpose. */
+:root[data-sky="neon"] {
+  --sky-1: #000000; --sky-2: #04100a; --sky-3: #0a2a18;
+  --water-1: #06190f; --water-2: #000000;
+  --disc: #00ff88; --glint: #00ff88;
+  --ink: #c9ffe2; --ink-2: #7fd6a8; --rule: #00ff8838; --hover: #00ff881a;
+  --main: #00ff88; --on-main: #00170c; --on-water: #c9ffe2;
+  --lake-soft: #00ff8830; --lake: #00ff88; --focus: #00ff88;
+  --duck: #00ff88; --duckling: #8cffc8; --beak: #ff5577; --paper: #8cffc8;
+}
+#water { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; }
+@media (forced-colors: active) { #water { display: none; } }

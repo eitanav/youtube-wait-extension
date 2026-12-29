@@ -8,7 +8,7 @@ from cryptography.hazmat.primitives.asymmetric import rsa
 from cryptography.hazmat.primitives import serialization, hashes
 import base64, os
 
-OUT_DIR = os.path.dirname(__file__)
+OUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 PEM_PATH = os.path.join(OUT_DIR, "extension_key.pem")
 
 if os.path.exists(PEM_PATH):
