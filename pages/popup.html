@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>Wait</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1 id="state"></h1>
+      <p id="state-note"></p>
+    </div>
+    <input type="checkbox" role="switch" class="switch" id="power">
+  </header>
+  <button type="button" id="end" class="wide" data-t="pop.end" hidden></button>
+  <button type="button" id="resume" class="wide" data-t="pop.resume" hidden></button>
+  <button type="button" id="timer-stop" class="wide" data-t="pop.timer.stop" hidden></button>
+  <button type="button" id="badge" class="news" hidden></button>
+
+  <section class="times">
+    <div><span data-t="pop.today"></span><b id="today"></b> <span id="goal"></span></div>
+    <div><span data-t="pop.week"></span><b id="week"></b></div>
+    <div class="meter" id="meter" hidden><i></i></div>
+    <p id="streak" hidden></p>
+  </section>
+
+  <section>
+    <h2 data-t="pop.mode" id="mode-title"></h2>
+    <div class="modes four" role="radiogroup" aria-labelledby="mode-title">
+      <label><input type="radio" name="mode" value="vacation"><span data-t="mode.vacation"></span></label>
+      <label><input type="radio" name="mode" value="normal"><span data-t="mode.normal"></span></label>
+      <label><input type="radio" name="mode" value="study"><span data-t="mode.study"></span></label>
+      <label><input type="radio" name="mode" value="monk"><span data-t="mode.monk"></span></label>
+    </div>
+    <p id="mode-desc"></p>
+  </section>
+
+  <section id="actions" class="pair">
+    <button type="button" id="timer-start" class="full"></button>
+    <button type="button" id="snooze-hour"></button>
+    <button type="button" id="snooze-day"></button>
+  </section>
+
+  <nav>
+    <button type="button" id="open" class="wide main" data-t="pop.open"></button>
+    <button type="button" id="lake" class="wide" data-t="pop.lake"></button>
+    <button type="button" id="later" class="wide" hidden></button>
+  </nav>
+
+  <script src="../shared/config.js"></script>
+  <script src="../shared/i18n.js"></script>
+  <script src="../shared/fun.js"></script>
+  <script src="unlock.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

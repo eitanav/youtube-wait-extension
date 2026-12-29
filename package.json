@@ -1,0 +1,13 @@
+{
+  "name": "wait-for-youtube-extension",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\"",
+    "icons": "node tools/make_icons.mjs",
+    "store": "node tools/make_store_assets.mjs",
+    "zip": "node tools/package.mjs"
+  },
+  "devDependencies": { "playwright": "^1.63.0" }
+}

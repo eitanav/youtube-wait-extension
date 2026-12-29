@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wait</title>
+  <link rel="icon" href="../icons/icon32.png">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="sky.css">
+  <link rel="stylesheet" href="gate.css">
+</head>
+<body>
+  <canvas id="water" aria-hidden="true"></canvas>
+
+  <header>
+    <div id="today" hidden>
+      <span id="today-text"></span>
+      <div class="meter" id="today-meter" hidden><i></i></div>
+      <span id="extra"></span>
+    </div>
+    <time id="clock"></time>
+  </header>
+
+  <main>
+    <section id="view-intent" hidden>
+      <h1 data-t="gate.why"></h1>
+      <form id="find" hidden>
+        <label for="find-text" id="find-label"></label>
+        <input id="find-text" type="text" maxlength="120" autocomplete="off">
+        <p id="find-then" role="status"></p>
+      </form>
+      <div id="intents"></div>
+    </section>
+
+    <section id="view-count" class="center" hidden>
+      <p class="for"></p>
+      <div id="count" role="timer"></div>
+      <p id="hint" role="status"></p>
+      <button type="button" id="hold" data-t="ch.hold" hidden></button>
+    </section>
+
+    <section id="view-type" hidden>
+      <p class="for"></p>
+      <label for="type-text" id="type-goal"></label>
+      <textarea id="type-text" rows="3" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
+      <p data-t="ch.type.hint" class="soft"></p>
+    </section>
+
+    <section id="view-math" hidden>
+      <p class="for"></p>
+      <form id="math">
+        <label for="math-answer" id="math-ask" dir="ltr"></label>
+        <div class="line">
+          <input id="math-answer" type="text" inputmode="numeric" autocomplete="off" dir="ltr" data-t-label="ch.math.answer">
+          <button class="solid" data-t="ch.next"></button>
+        </div>
+      </form>
+      <p id="math-hint" class="soft" role="status"></p>
+    </section>
+
+    <section id="view-choice" hidden>
+      <h1 data-t="gate.enter"></h1>
+      <p id="say" class="lead"></p>
+      <div class="answers">
+        <button type="button" id="no"><b data-t="gate.no"></b><span id="no-desc" data-t="gate.no.desc"></span></button>
+        <button type="button" id="yes"><b data-t="gate.yes"></b><span id="yes-until"></span></button>
+      </div>
+      <p id="alt" class="soft"></p>
+    </section>
+
+    <section id="view-closed" hidden>
+      <h1 id="closed-title"></h1>
+      <p id="closed-more" class="lead"></p>
+      <div class="answers">
+        <button type="button" id="closed-back" class="solid"><b data-t="gate.no.closed"></b></button>
+      </div>
+      <form id="closed-find" class="line" hidden>
+        <input id="closed-text" type="text" maxlength="120" autocomplete="off" data-t-label="closed.search" data-t-ph="gate.find.ph">
+        <button class="solid" data-t="closed.search"></button>
+      </form>
+      <p id="closed-alt" class="soft"></p>
+    </section>
+  </main>
+
+  <footer>
+    <button type="button" id="back" data-t="gate.back"></button>
+    <button type="button" id="later" data-t="gate.later" hidden></button>
+  </footer>
+  <p id="whisper" role="status"></p>
+  <button type="button" id="skip" hidden></button>
+
+  <script src="../shared/config.js"></script>
+  <script src="../shared/i18n.js"></script>
+  <script src="../shared/fun.js"></script>
+  <script src="../shared/tasks.js"></script>
+  <script src="../shared/progress.js"></script>
+  <script src="water.js"></script>
+  <script src="sound.js"></script>
+  <script src="gate.js"></script>
+</body>
+</html>

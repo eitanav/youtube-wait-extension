@@ -1,57 +1,42 @@
-# Privacy Policy — YouTube Wait
+# Privacy policy: YouTube Wait
 
-**Last updated: 2026-05-16**
+**Last updated: December 29, 2026**
 
-## Short version
+YouTube Wait does not collect, send or share any data. Everything it saves stays in your browser, on your device. It makes no network requests of its own, and has no ads, analytics or crash reporting.
 
-This extension does **not** collect, transmit, or share any user data. Everything stays in your browser, on your device.
+## What is saved in your browser
 
-## What the extension stores
+- **Your settings:** language, mode, reasons and times, limits, schedule, your own lines, and the videos or playlists you marked as always open.
+- **Daily totals, for up to two years:** time spent on YouTube and in which hours, how many times you went in or turned back, how many videos and Shorts you opened, which reason you picked, and whether you said a visit was worth it.
+- **Your current visit:** the reason, when it ends, what you typed about what you're looking for, and the IDs of the videos opened during it, so each counts once. The next visit replaces it.
+- **Things you choose to keep:** videos saved for later and notes in the notebook, with the video's title and link.
+- **Your lock and contract, if you set them:** the password itself is never saved, only a salted one-way hash (PBKDF2). A contract keeps your text and the signature you drew.
+- **Achievements** and your stone-skipping record.
 
-The extension uses `chrome.storage.local` (Chrome's built-in local storage, scoped to the extension and bound to your browser profile) to keep:
+Apart from what is listed here, there is no list of the videos you watch. Version 1 kept the addresses of your last 200 entries; newer versions delete them when they are installed.
 
-- **Your settings** — language preference, toggles, slider values, preset choice.
-- **Daily time-on-YouTube counters** — how many milliseconds the active YouTube tab was focused, keyed by date (e.g. `yt_2026-05-16`).
-- **Intent log** — the last 200 category choices you made on the wait screen (e.g. `learn`, `music`, `waste`) with the target URL and timestamp.
-- **Grace timestamp** — when your current 30-minute "yes, proceed" window expires.
+If you type something in "Looking for something specific?", it becomes a normal YouTube search.
 
-All of this lives **only** in your browser profile. The extension does not:
+## What it can see
 
-- Send any of this data to any server.
-- Share it with any third party.
-- Sync it to a cloud (unless you have Chrome Sync enabled for extension storage — in which case it syncs through your own Google account only).
-- Show ads.
-- Use analytics, telemetry, or crash reporting.
+It runs only on `youtube.com` pages. There it reads the page address and title, whether the page is showing, and the player's state and position, to decide whether to pause, count time and place your notes. It does not read comments, messages or your account.
 
-## What the extension watches
+If you turn on "Cleaner YouTube", it hides or changes parts of the page and can switch off YouTube's autoplay toggle.
 
-- **Navigation events to `*.youtube.com`** — used to intercept the navigation and show the wait screen. The URL is read locally and never leaves your device.
-- **Tab focus changes** — to count how long a YouTube tab is the active, focused tab. Only the duration is recorded; no page content is inspected.
+## Permissions
 
-## External resources
+| Permission | Why |
+|---|---|
+| Access to `youtube.com` | Show the pause, end the visit on time, count viewing time, hide parts of the page if you ask, and notice when the last YouTube tab closes |
+| `storage` | Save your settings and totals in the browser |
+| `alarms` | Update the minutes left on the icon and the focus timer |
+| `contextMenus` | "Save for later" when you right-click a YouTube link. It sees only the link you clicked |
+| `notifications` (optional) | Only if you turn on focus timer notifications. Chrome asks you first |
 
-The extension loads **Google Fonts** stylesheets from `fonts.googleapis.com` and `fonts.gstatic.com` to render the Orbitron / Heebo / Inter fonts. Google may log these font requests; this is governed by [Google's privacy policy](https://policies.google.com/privacy). No personal data is sent in these requests beyond what any browser sends when loading a public font.
+## Your control
 
-## Permissions explained
-
-| Permission | Why it's needed |
-|------------|----------------|
-| `webNavigation` | Detect navigation to youtube.com before the page loads, to show the wait screen. |
-| `tabs` | Redirect the tab to the wait screen and close the tab when you choose "No, I have a life". |
-| `storage` | Save your settings and local statistics. |
-| `alarms` | Periodically save tracking data so it isn't lost on browser close. |
-| `host_permissions: *://*.youtube.com/*` | Apply the wait screen specifically to YouTube. |
-
-## Your data, your control
-
-- **Clear everything** — right-click the extension icon → **Manage Extension** → **Site access** → or remove the extension. Removing the extension wipes all `chrome.storage.local` data.
-- **Reset settings** — in the popup, the three preset buttons (Vacation / Normal / Study) overwrite all toggles.
-- **End grace window** — in the popup, the "End now" button cancels the active 30-minute pass.
+In the settings, under General and backup, you can download a copy of your data, restore it, or delete your stats. Saved videos and notes can be removed one by one. Removing the extension deletes everything.
 
 ## Contact
 
-Open an issue at [github.com/eitanav/youtube-wait-extension/issues](https://github.com/eitanav/youtube-wait-extension/issues).
-
-## Changes
-
-This policy may be updated; the date at the top reflects the last change. The repository's git history shows the full edit log.
+Open an issue at [github.com/eitanav/youtube-wait-extension/issues](https://github.com/eitanav/youtube-wait-extension/issues). Changes to this policy are visible in the repository's history.
